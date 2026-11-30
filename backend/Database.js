@@ -31,7 +31,8 @@ function inicializarBanco_() {
       Codigos: [
         'hash_codigo',
         'ativo',
-        'criado_em'
+        'criado_em',
+        'projeto_autorizado'
       ],
 
       Avaliacoes: [
@@ -58,6 +59,16 @@ function inicializarBanco_() {
 
       if (!aba) {
         aba = planilha.insertSheet(nome);
+      }
+
+      // Migracao inofensiva: mantém códigos/hashes existentes e acrescenta uma coluna.
+      if (nome === 'Codigos' && aba.getLastRow() > 0) {
+        const cabecalhoAntigo = aba.getRange(1, 1, 1, 4).getValues()[0];
+        if (JSON.stringify(cabecalhoAntigo) === JSON.stringify([
+          'hash_codigo', 'ativo', 'criado_em', ''
+        ])) {
+          aba.getRange(1, 4).setValue('projeto_autorizado');
+        }
       }
 
       const intervalo = aba.getRange(
@@ -96,11 +107,20 @@ function inicializarBanco_() {
         ['minimo_ranking', 5],
         ['versao_catalogo', '1.0'],
         ['inicio_votacao', ''],
-        ['fim_votacao', '']
+        ['fim_votacao', ''],
+        ['exigir_vinculo_codigo_projeto', false]
       ];
 
       config.getRange(2, 1, dados.length, 2)
         .setValues(dados);
+    } else {
+      const linhas = config.getDataRange().getValues().slice(1);
+      const existentes = linhas.filter(l => l[0] === 'exigir_vinculo_codigo_projeto');
+      if (existentes.length > 1) throw new Error('Configuração duplicada: exigir_vinculo_codigo_projeto');
+      if (!existentes.length) {
+        config.getRange(config.getLastRow() + 1, 1, 1, 2)
+          .setValues([['exigir_vinculo_codigo_projeto', false]]);
+      }
     }
 
     SpreadsheetApp.flush();
