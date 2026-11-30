@@ -1,6 +1,7 @@
 
 function doGet(e) {
   const parametros = (e && e.parameter) || {};
+  if (parametros.api) return responderConsultaPublica_(parametros);
   const pagina = ['projetos', 'sobre', 'avaliar', 'ranking'].includes(parametros.pagina)
     ? parametros.pagina : 'projetos';
   const projeto = /^(NAC|EXT)-\d{3}$/.test(parametros.projeto || '')

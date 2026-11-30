@@ -21,7 +21,7 @@ test('limite global por janela com cache simulado',()=>{
  assert.throws(()=>c.limitarTentativas_(),/Muitas solicitações/);
 });
 test('somente funções públicas esperadas',()=>{
- const names=['Avaliacoes','Catalogo','Codigos','Código','Database','Security','Testes','Ranking','WebApp','Limites'];
+ const names=['Avaliacoes','Catalogo','Codigos','Código','Database','Security','Testes','Ranking','WebApp','PublicApi','Limites'];
  const publics=names.flatMap(n=>[...read(n).matchAll(/^function\s+(\w+)\s*\(/gm)].map(m=>m[1])).filter(n=>!n.endsWith('_')).sort();
- assert.deepEqual(publics,['doGet','obterProjetos','obterRanking','obterStatusVotacao','registrarAvaliacao'].sort());
+ assert.deepEqual(publics,['doGet','doPost','obterProjetos','obterRanking','obterStatusVotacao','registrarAvaliacao'].sort());
 });
