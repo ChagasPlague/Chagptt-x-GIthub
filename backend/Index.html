@@ -360,6 +360,12 @@
     $('buscaGhost').hidden = !resto;
   }
 
+  function chaveData(valor) {
+    const texto = String(valor);
+    const br = texto.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    return br ? br[3] + '-' + br[2] + '-' + br[1] : texto;
+  }
+
   function renderizarProjetos() {
     atualizarSugestao();
     const termos = normalizar($('busca').value).trim().split(/\s+/).filter(Boolean);
@@ -376,7 +382,7 @@
         (!dia || p.data === dia);
     }).sort((a, b) => ordem === 'titulo'
       ? a.titulo.localeCompare(b.titulo, 'pt-BR') || a.id.localeCompare(b.id)
-      : String(a.data).localeCompare(String(b.data)) ||
+      : chaveData(a.data).localeCompare(chaveData(b.data)) ||
         String(a.inicio).localeCompare(String(b.inicio)) || a.id.localeCompare(b.id));
 
     const paginas = Math.max(1, Math.ceil(filtrados.length / projetosPorPagina));
