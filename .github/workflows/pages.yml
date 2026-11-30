@@ -6,6 +6,10 @@ on:
         description: 'Digite PUBLICAR para confirmar a publicação aprovada'
         required: true
         type: string
+      apps_script_url:
+        description: 'URL de implantação /exec do Apps Script autorizada para acesso público (sem parâmetros)'
+        required: true
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -28,11 +32,20 @@ jobs:
         working-directory: frontend
       - run: npm audit --audit-level=high
         working-directory: frontend
+      - name: Validar URL de integração pública
+        env:
+          APP_SCRIPT_URL: ${{ inputs.apps_script_url }}
+        shell: bash
+        run: |
+          if [[ ! "$APP_SCRIPT_URL" =~ ^https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec$ ]]; then
+            echo "::error::Informe a URL /exec do Apps Script, sem parâmetros adicionais."
+            exit 1
+          fi
       - run: npm run build
         working-directory: frontend
         env:
-          VITE_APPS_SCRIPT_URL: ''
-          VITE_CATALOG_ONLY: 'true'
+          VITE_APPS_SCRIPT_URL: ${{ inputs.apps_script_url }}
+          VITE_CATALOG_ONLY: 'false'
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist

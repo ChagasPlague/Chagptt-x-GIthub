@@ -7,6 +7,10 @@ test('nota ponderada e validação no servidor',()=>{
  const c=vm.createContext({});
  vm.runInContext(read('Security'),c);
  assert.equal(c.calcularNota_([4,5,4,3]),4.15);
+ assert.equal(c.calcularNota_([4,4,4,4]),4);
+ assert.equal(c.calcularNota_([1,1,1,1]),1);
+ assert.equal(c.calcularNota_([5,5,5,5]),5);
+ assert.equal(c.calcularNota_([5,1,5,1]),3.2);
  for(const n of [[0,5,4,3],[1.5,2,3,4],[1,2,3],['1',2,3,4],[6,2,3,4]]) assert.throws(()=>c.calcularNota_(n));
 });
 test('limite global por janela com cache simulado',()=>{
