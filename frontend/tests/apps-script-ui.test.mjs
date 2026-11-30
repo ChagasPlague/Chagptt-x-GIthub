@@ -41,3 +41,21 @@ test('Notas exibidas continuam ponderadas com os quatro pesos oficiais', () => {
  assert.ok(html.includes("s + n * criterios[i][1], 0"));
  assert.ok(html.includes("total.toFixed(2).replace('.', ',')"));
 });
+
+
+test('Apps Script oferece Sobre e alternância sol/lua como o catálogo público', () => {
+ assert.ok(html.includes('<section id="sobre" hidden>'));
+ assert.ok(html.includes('Sobre o Universo IF Avalia'));
+ assert.ok(html.includes('data-pagina="sobre"'));
+ assert.ok(html.includes('id="explorarSobre"'));
+ assert.ok(html.includes('id="iconeSol"'));
+ assert.ok(html.includes('id="iconeLua"'));
+ assert.ok(html.includes("const destino = tema === 'dark' ? 'claro' : 'escuro';"));
+ assert.ok(html.includes("$('iconeSol').hidden = tema !== 'dark'"));
+ assert.ok(html.includes("$('iconeLua').hidden = tema === 'dark'"));
+ assert.ok(html.includes("'sobre', 'avaliar', 'ranking'"));
+ assert.ok(html.includes('href="#sobre"'));
+ assert.ok(!html.includes('>Tema escuro</button>'));
+ const server = readFileSync(new URL('../../backend/WebApp.js', import.meta.url), 'utf8');
+ assert.ok(server.includes("['projetos', 'sobre', 'avaliar', 'ranking'].includes(parametros.pagina)"));
+});
