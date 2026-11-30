@@ -60,7 +60,7 @@ function origemConfiavel(origem:string){
  try {
    const u=new URL(origem);
    return u.protocol==='https:'&&
-     (u.hostname==='script.google.com'||u.hostname.endsWith('.script.googleusercontent.com')||
+     (u.hostname==='script.google.com'||u.hostname.endsWith('-script.googleusercontent.com')||
        u.hostname==='script.googleusercontent.com');
  }catch{return false}
 }
