@@ -69,9 +69,9 @@ function origemConfiavel(origem:string){
  * Só aceita resposta que chegue de domínio Google e que use o UUID
  * desta tentativa. A origem do Google não é a origem do GitHub Pages.
  */
-export function enviarAvaliacao(base:string, codigo:string, projeto:string, notas:Notas):Promise<RespostaAvaliacao>{
+export function enviarAvaliacao(base:string, codigo:string, projeto:string, notas:Notas, requisicao?:string):Promise<RespostaAvaliacao>{
  return new Promise((resolver,rejeitar)=>{
-   const id=crypto.randomUUID();
+   const id=requisicao||crypto.randomUUID();
    const iframe=document.createElement('iframe');
    iframe.name='universo_retorno_'+id.replace(/-/g,'');
    iframe.title='Confirmação de avaliação';
