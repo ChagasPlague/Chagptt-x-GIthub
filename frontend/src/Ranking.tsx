@@ -1,7 +1,9 @@
 import {useEffect,useMemo,useState} from 'react';
 import {consultarPublico,type DadosRanking,type RespostaRanking,type ResultadoProjeto} from './appsScriptApi';
+import {buscarProjetos,sugerirTitulo} from './buscaRapida';
+import {restanteTitulo} from './catalogo';
+import type {KeyboardEvent} from 'react';
 
-const normalizar=(s:string)=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const criterios=[
  ['criatividade','Criatividade e inovação'],
  ['clareza','Clareza da apresentação'],
@@ -38,6 +40,7 @@ function CartaoRanking({p,minimo}:{p:ResultadoProjeto;minimo:number}){
 export default function Ranking({url}:{url?:string}){
  const [modalidade,setModalidade]=useState<'NAC'|'EXT'>('NAC');
  const [busca,setBusca]=useState('');
+ const [buscaEmFoco,setBuscaEmFoco]=useState(false);
  const [situacao,setSituacao]=useState('todos');
  const [dados,setDados]=useState<DadosRanking|null>(null);
  const [erro,setErro]=useState('');
@@ -59,11 +62,22 @@ export default function Ranking({url}:{url?:string}){
 
  const resultados=useMemo(()=>{
    if(!dados)return [];
-   const termo=normalizar(busca.trim());
-   return dados.projetos.filter(p=>normalizar(p.id+' '+p.titulo).includes(termo)&&
-     (situacao==='todos'||(situacao==='classificados'&&p.elegivel)||
-       (situacao==='aguardando'&&!p.elegivel)));
+   return buscarProjetos(dados.projetos,busca).filter(p=>
+     situacao==='todos'||(situacao==='classificados'&&p.elegivel)||
+     (situacao==='aguardando'&&!p.elegivel));
  },[dados,busca,situacao]);
+ const sugestao=useMemo(()=>dados?sugerirTitulo(dados.projetos,busca):null,[dados,busca]);
+ const restante=buscaEmFoco&&sugestao?restanteTitulo(sugestao.titulo,busca):'';
+ const completar=()=>{if(sugestao&&restante)buscar(sugestao.titulo)};
+ const tecla=(evento:KeyboardEvent<HTMLInputElement>)=>{
+   if(!sugestao||!restante)return;
+   const campo=evento.currentTarget;
+   if(evento.key==='Tab'||evento.key==='Enter'||
+      (evento.key==='ArrowRight'&&campo.selectionStart===busca.length&&campo.selectionEnd===busca.length)){
+     if(evento.key!=='Tab')evento.preventDefault();
+     completar();
+   }
+ };
  const classificados=resultados.filter(p=>p.elegivel);
  const aguardando=resultados.filter(p=>!p.elegivel);
  const buscar=(texto:string)=>{
@@ -86,8 +100,17 @@ export default function Ranking({url}:{url?:string}){
      </label>
    </div>
    <div className="ranking-filtros-pages panel">
-     <label>Buscar projeto
-       <input type="search" value={busca} onChange={e=>buscar(e.target.value)} placeholder="Nome ou código, ex.: EXT-001"/>
+     <label htmlFor="busca-ranking">Buscar projeto
+       <span className="ranking-search-stack">
+         {restante&&<span className="ranking-search-ghost" aria-hidden="true">
+           <span className="search-typed">{busca}</span><span className="search-hint">{restante}</span>
+         </span>}
+         <input id="busca-ranking" type="search" value={busca} onChange={e=>buscar(e.target.value)}
+           onFocus={()=>setBuscaEmFoco(true)} onBlur={()=>setBuscaEmFoco(false)} onKeyDown={tecla}
+           autoComplete="off" spellCheck={false}
+           aria-describedby="ajuda-ranking" placeholder="Nome ou código, ex.: EXT-001"/>
+       </span>
+       <span id="ajuda-ranking" className="sr-only">Se aparecer uma sugestão cinza, pressione Tab, Enter ou seta para a direita para completar. Os resultados abaixo são filtrados enquanto você digita.</span>
      </label>
      <label>Situação
        <select value={situacao} onChange={e=>setSituacao(e.target.value)}>
