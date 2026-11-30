@@ -26,7 +26,7 @@ export default function Avaliacao({url,projetoInicial}:{url?:string;projetoInici
    let ativo=true;
    setStatus('verificando');
    consultarPublico<RespostaStatus>(url,'status')
-     .then(r=>{if(ativo)setStatus(r.sucesso?r.aberta?'aberta':'fechada':'erro':'erro')})
+     .then(r=>{if(ativo)setStatus(r.sucesso?(r.aberta?'aberta':'fechada'):'erro')})
      .catch(()=>{if(ativo)setStatus('erro')});
    return()=>{ativo=false};
  },[url]);
