@@ -115,6 +115,11 @@
       .form-shell{padding:18px 15px}
     }
     @media(max-width:360px){.search-row{flex-wrap:wrap}.search-box{flex-basis:100%}.filter-toggle{margin-left:auto}}
+    .ranking-filtros{display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,1fr);gap:12px;margin-bottom:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px}
+    .ranking-filtros label{display:grid;gap:5px;font-size:12px;color:var(--muted);font-weight:650}
+    .ranking-filtros input{min-height:46px;font-size:16px}
+    #contagemRanking{margin-top:4px}
+    @media(max-width:620px){.ranking-filtros{grid-template-columns:1fr;padding:12px;gap:8px}}
   </style>
 </head>
 
@@ -209,7 +214,20 @@
 
   <section id="ranking" hidden>
     <div class="ranking-head"><div><p class="eyebrow">RESULTADOS EDUCATIVOS</p><h2>Ranking dos projetos</h2><p>Classificação pela maior média final, separada por modalidade. A quantidade de avaliações não determina a posição; são necessárias pelo menos cinco avaliações válidas para participar.</p></div><select id="modalidadeRanking" aria-label="Modalidade do ranking"><option value="NAC">Mostra Nacional</option><option value="EXT">Mostra de Extensão</option></select></div>
-    <div class="ranking-toolbar"><p id="atualizacao" class="atualizacao" role="status"></p><button type="button" class="secondary" id="atualizarRanking">Atualizar ranking</button></div><div id="listaRanking" class="ranking-list" aria-busy="false"></div>
+    <div class="ranking-filtros" role="search" aria-label="Encontrar projeto no ranking">
+      <label class="ranking-busca">Buscar projeto
+        <input type="search" id="buscaRanking" placeholder="Nome ou código, ex.: EXT-001" autocomplete="off">
+      </label>
+      <label class="ranking-situacao">Situação
+        <select id="situacaoRanking">
+          <option value="todos">Todos</option>
+          <option value="classificados">Classificados</option>
+          <option value="aguardando">Aguardando avaliações</option>
+        </select>
+      </label>
+    </div>
+    <div class="ranking-toolbar"><div><p id="atualizacao" class="atualizacao" role="status"></p><p id="contagemRanking" class="atualizacao" role="status"></p></div><button type="button" class="secondary" id="atualizarRanking">Atualizar ranking</button></div>
+    <div id="listaRanking" class="ranking-list" aria-busy="false"></div>
   </section>
 
 </main>
@@ -237,6 +255,7 @@
   let requisicaoPendente = null;
   let enviando = false;
   let consultaRanking = 0;
+  let rankingCarregado = null;
 
   const criterios = [
     ['Criatividade e inovação', 30],
@@ -597,28 +616,33 @@
       .registrarAvaliacao(dados);
   });
 
-  function carregarRanking() {
+  function renderizarRanking() {
+    if (!rankingCarregado) return;
+    const resposta = rankingCarregado;
     const lista = $('listaRanking');
-    const consulta = ++consultaRanking;
-    lista.textContent = 'Carregando ranking...';
-    lista.setAttribute('aria-busy','true');
-    $('atualizarRanking').disabled = true;
-
-    google.script.run
-      .withSuccessHandler(resposta => {
-        if (consulta !== consultaRanking) return;
-
         lista.replaceChildren();
-        lista.setAttribute('aria-busy','false');
-        $('atualizarRanking').disabled = false;
 
         $('atualizacao').textContent =
           'Atualizado em: ' +
           new Date(resposta.atualizado_em)
             .toLocaleString('pt-BR');
 
-        const classificados = resposta.projetos.filter(p => p.elegivel);
-        const aguardando = resposta.projetos.filter(p => !p.elegivel);
+        const termo = normalizar($('buscaRanking').value).trim();
+        const situacao = $('situacaoRanking').value;
+        const filtrados = resposta.projetos.filter(p =>
+          normalizar(p.id + ' ' + p.titulo).includes(termo) &&
+          (situacao === 'todos' ||
+            (situacao === 'classificados' && p.elegivel) ||
+            (situacao === 'aguardando' && !p.elegivel))
+        );
+        $('contagemRanking').textContent =
+          filtrados.length + (filtrados.length === 1 ? ' projeto encontrado' : ' projetos encontrados');
+        if (!filtrados.length) {
+          lista.append(elemento('p','Nenhum projeto encontrado nesse filtro.', 'ranking-empty'));
+          return;
+        }
+        const classificados = filtrados.filter(p => p.elegivel);
+        const aguardando = filtrados.filter(p => !p.elegivel);
         const grupos = [
           {titulo:'Classificados', items:classificados, texto:'Ordem decrescente da média final.'},
           {titulo:'Aguardando avaliações', items:aguardando, texto:'Sem posição ou média divulgada até atingir a amostra mínima.'}
@@ -662,6 +686,25 @@
           });
           lista.append(secao);
         });
+  }
+
+  function carregarRanking() {
+    const lista = $('listaRanking');
+    const consulta = ++consultaRanking;
+    rankingCarregado = null;
+    $('contagemRanking').textContent = '';
+    lista.textContent = 'Carregando ranking...';
+    lista.setAttribute('aria-busy','true');
+    $('atualizarRanking').disabled = true;
+
+    google.script.run
+      .withSuccessHandler(resposta => {
+        if (consulta !== consultaRanking) return;
+
+        rankingCarregado = resposta;
+        lista.setAttribute('aria-busy','false');
+        $('atualizarRanking').disabled = false;
+        renderizarRanking();
       })
       .withFailureHandler(() => {
         if (consulta !== consultaRanking) return;
@@ -675,6 +718,19 @@
   $('modalidadeRanking').addEventListener(
     'change', carregarRanking
   );
+  $('buscaRanking').addEventListener('input', () => {
+    const valor = $('buscaRanking').value.trim().toUpperCase();
+    const modalidadeDoCodigo = valor.startsWith('NAC-') ? 'NAC'
+      : valor.startsWith('EXT-') ? 'EXT' : '';
+    if (modalidadeDoCodigo && $('modalidadeRanking').value !== modalidadeDoCodigo) {
+      $('modalidadeRanking').value = modalidadeDoCodigo;
+      carregarRanking();
+    } else {
+      renderizarRanking();
+    }
+  });
+  $('situacaoRanking').addEventListener('change', renderizarRanking);
+
 
   carregarProjetos();
   carregarStatus();

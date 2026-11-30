@@ -1,3 +1,22 @@
+/* Código por projeto: vazio mantém os códigos antigos enquanto o modo obrigatório
+   estiver desligado. Vínculos explícitos são sempre exigidos no servidor. */
+function validarVinculoCodigo_(registro, projeto, obrigatorio) {
+  if (!registro || registro[1] !== true) {
+    throw new Error('Código não autorizado.');
+  }
+  const vinculo = String(registro[3] || '').trim().toUpperCase();
+  if (vinculo && !/^(NAC|EXT)-\d{3}$/.test(vinculo)) {
+    throw new Error('Vínculo de código inválido; contate a organização.');
+  }
+  if (obrigatorio === true && !vinculo) {
+    throw new Error('É necessário um código vinculado a este projeto.');
+  }
+  if (vinculo && vinculo !== projeto) {
+    throw new Error('Este código não autoriza avaliação deste projeto.');
+  }
+  return true;
+}
+
 
 function registrarAvaliacao(dados) {
   if (!dados || typeof dados !== 'object') {
@@ -67,13 +86,12 @@ function registrarAvaliacao(dados) {
       throw new Error('Projeto não encontrado.');
     }
 
-    const autorizado = codigos.some(c =>
-      c[0] === hash && c[1] === true
+    const registroCodigo = codigos.find(c => c[0] === hash);
+    validarVinculoCodigo_(
+      registroCodigo,
+      projeto,
+      configuracao.exigir_vinculo_codigo_projeto === true
     );
-
-    if (!autorizado) {
-      throw new Error('Código não autorizado.');
-    }
 
     const anterior = avaliacoes.find(a =>
       a[0] === requisicao
