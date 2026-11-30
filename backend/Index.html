@@ -16,6 +16,105 @@
     .form-shell{max-width:760px;margin:auto;padding:clamp(18px,4vw,34px)}.section-info{color:var(--muted);margin:0 0 22px}.field{display:grid;gap:6px;margin-bottom:20px}.field label{font-weight:650}.hint{font-size:13px;color:var(--muted);margin:0}.criterio{border:0;margin:0 0 19px;padding:0;min-width:0}.criterio legend{font-weight:650;width:100%;margin:0 0 9px;padding:0}.peso{float:right;color:var(--muted);font-size:12px;font-weight:600}.escala{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.opcao{position:relative;display:block;cursor:pointer;min-width:0}.opcao input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;left:50%;top:50%;padding:0}.opcao span{display:grid;place-items:center;min-height:48px;border:1px solid var(--border);border-radius:9px;font-size:16px;font-weight:700;background:var(--bg);color:var(--text)}.opcao input:checked+span{background:var(--accent);color:var(--surface);border-color:var(--accent)}.opcao input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}.opcao input:disabled+span{opacity:.55;cursor:not-allowed}.legenda-escala{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:5px}.resumo-nota{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-radius:12px;background:var(--soft);margin:22px 0;color:var(--strong)}.resumo-nota small{display:block;color:var(--muted)}.nota{font-size:28px;font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums}.form-actions{display:grid;gap:9px}.form-actions button{width:100%}.mensagem{overflow-wrap:anywhere;line-height:1.6;font-size:14px;margin:0}.mensagem:not(:empty){border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:12px}.erro{color:var(--error)}.sucesso{color:var(--strong);background:var(--soft)}.recibo{font-family:ui-monospace,monospace;user-select:all}.ranking-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:18px}.ranking-head p{color:var(--muted);max-width:640px}.ranking-head select{max-width:260px}.ranking-list{display:grid;gap:10px}.ranking-card{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:start;padding:18px}.posicao{display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--soft);color:var(--strong);font-weight:750}.posicao.inativa{background:var(--bg);color:var(--muted)}.ranking-card h3{margin:0 0 4px}.ranking-card p{font-size:13px;color:var(--muted);margin:3px 0}.ranking-card .nota{font-size:24px;color:var(--accent);text-align:right;white-space:nowrap}.ranking-card .nota small{font-size:12px;font-weight:500;color:var(--muted)}details{margin-top:8px;font-size:13px}summary{cursor:pointer;color:var(--accent);font-weight:650;padding:6px 0}.criterios-ranking{display:grid;gap:7px;margin-top:8px}.linha-media{display:grid;grid-template-columns:minmax(0,1fr) 45px;gap:8px;font-size:12px;color:var(--muted)}.linha-media strong{color:var(--text);text-align:right}.linha-media progress{grid-column:1/-1;width:100%;height:6px;accent-color:var(--accent);border:0}.atualizacao{font-size:12px;color:var(--muted)}footer{border-top:1px solid var(--border);background:var(--surface);padding:18px 24px;text-align:center;color:var(--muted);font-size:12px}
     @media(max-width:900px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.filtros{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.header-inner{padding:12px 16px;flex-wrap:wrap;gap:8px}.header-actions{width:100%;justify-content:space-between}nav{gap:3px}nav button{padding:8px 10px;font-size:13px}.theme{padding:8px 10px}main{padding:18px 16px 32px}.hero{padding:22px 20px}.estatisticas{gap:8px}.estatistica{padding:12px 3px;font-size:12px}.grade{grid-template-columns:1fr}.filtros{grid-template-columns:1fr 1fr}.filtros input{grid-column:1/-1}.filtros select:last-child{grid-column:1/-1}.ranking-head{display:block}.ranking-head select{max-width:none}.ranking-card{padding:14px;grid-template-columns:38px minmax(0,1fr) auto;gap:8px}.ranking-card .nota{font-size:19px}.ranking-card h3{font-size:14px}.posicao{font-size:13px}.escala{gap:5px}.peso{float:none;margin-left:7px}.resumo-nota .nota{font-size:23px}}@media(prefers-reduced-motion:no-preference){button,.opcao span{transition:background-color .15s,color .15s}}
     .ranking-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 16px}.ranking-group{display:grid;gap:10px}.ranking-group h3{font-size:16px;margin:14px 0 0}.ranking-group .group-hint{font-size:13px;color:var(--muted);margin:0 0 4px}.ranking-card .amostra{margin-top:9px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.amostra progress{width:90px;height:7px;accent-color:var(--accent)}.ranking-card .posicao.primeiro{color:var(--strong);border:2px solid var(--accent)}.ranking-card .nota[aria-label]{white-space:normal}.ranking-empty{padding:18px;color:var(--muted);border:1px dashed var(--border);border-radius:12px}.skip-link{position:absolute;left:10px;top:10px;transform:translateY(-160%);z-index:30;background:var(--surface);color:var(--accent);padding:10px;border-radius:8px}.skip-link:focus{transform:none}
+
+    /* Interface do Apps Script alinhada ao catálogo público; funções RPC intactas. */
+    :root{--ext:#e9edf8;--ext-text:#364e84}
+    :root[data-theme=dark]{--ext:#29354a;--ext-text:#c0d1ff}
+    body{line-height:1.55}
+    .header-inner{min-height:68px;padding-block:12px}
+    .brand svg{width:36px;height:36px}
+    nav button{min-height:44px;padding:9px 13px;border-radius:8px;font-weight:650}
+    nav button[aria-current=page]{color:var(--strong)}
+    main{padding-block:24px 40px}
+    .aviso{padding:10px 14px;font-size:13px;margin-bottom:16px}
+    .hero{padding:26px 30px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;margin-bottom:0}
+    .hero .eyebrow{color:var(--accent)}
+    .hero h2{font-size:clamp(28px,3.8vw,43px);letter-spacing:-.045em;line-height:1.13;margin:6px 0 10px}
+    .hero p{font-size:14px;color:var(--muted);max-width:560px;margin:0}
+    .event-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);vertical-align:1px;margin-right:6px}
+    .estatisticas{gap:8px;margin:12px 0 28px}
+    .estatistica{display:flex;align-items:baseline;justify-content:flex-start;gap:8px;padding:12px 16px;font-size:14px;border-radius:10px}
+    .estatistica strong{font-size:24px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .section-head h2{font-size:24px;margin:0}
+    .edition{font-size:12px;color:var(--muted)}
+    .filter-panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px}
+    .search-row{display:flex;align-items:center;gap:10px}
+    .search-box{display:flex;align-items:center;flex:1;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:0 12px}
+    .search-box:focus-within{outline:2px solid var(--focus);outline-offset:1px}
+    .search-box svg{flex:none;color:var(--muted)}
+    .search-stack{position:relative;display:block;flex:1;min-width:0}
+    .search-stack #busca{display:block;position:relative;z-index:1;border:0;outline:none;background:transparent;color:var(--text);width:100%;padding:10px 9px;min-height:46px;font-size:16px}
+    .search-stack #busca:focus-visible{outline:none}
+    .search-ghost{pointer-events:none;position:absolute;z-index:0;inset:0;padding:10px 9px;display:flex;align-items:center;white-space:pre;overflow:hidden;font-size:16px}
+    .search-typed{color:transparent;white-space:pre}
+    .search-hint{color:var(--muted);opacity:.68;white-space:pre}
+    .filter-toggle{min-width:106px;flex:none}
+    .filtros{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;gap:10px}
+    .filtros[hidden]{display:none!important}
+    .filtros label{font-size:12px;font-weight:650;color:var(--muted);display:grid;gap:5px}
+    .results-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 12px}
+    .results-toolbar p{color:var(--muted);font-size:14px;margin:0}
+    .results-toolbar strong{color:var(--text)}
+    .sort{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+    .sort select{font-size:13px;width:auto;min-width:155px}
+    .grade{gap:12px}
+    .grade .card{display:flex;flex-direction:column;gap:9px;padding:16px;border-radius:12px}
+    .project-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .project-id{font-size:11px;color:var(--muted)}
+    .tag{border-radius:5px;padding:4px 7px}
+    .tag.extensao{background:var(--ext);color:var(--ext-text)}
+    .grade .card h3{font-size:16px;line-height:1.45;letter-spacing:-.15px;margin:0}
+    .grade .card .area{color:var(--muted);font-size:13px}
+    .grade .card .metadata{display:grid;gap:5px;border-top:1px solid var(--border);padding-top:12px;margin-top:auto}
+    .grade .card .metadata p{margin:0;font-size:12px;color:var(--muted)}
+    .grade .card .project-link{margin-top:2px;min-height:44px;padding:8px 0 0;border-radius:0;border:0;border-top:1px solid var(--border);background:transparent;color:var(--accent);text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;font-weight:700}
+    .grade .card .project-link:hover{text-decoration:underline;text-underline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .pagination{display:flex;align-items:center;justify-content:center;gap:14px;margin:20px 0 0;color:var(--muted);font-size:13px}
+    .pagination button{border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px}
+    .pagination button:disabled{opacity:.45}
+    .form-shell{max-width:760px}
+    .form-shell h2{font-size:clamp(23px,4vw,30px)}
+    .criterio{padding-bottom:12px;border-bottom:1px solid var(--border)}
+    .opcao span{background:var(--surface)}
+    .resumo-nota{margin:16px 0}
+    .ranking-head{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:14px}
+    .ranking-group .card{border-radius:12px}
+    footer{padding:18px 24px}
+    @media(max-width:900px){.filtros{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:620px){
+      .header-inner{padding:12px 16px 8px;gap:6px}
+      .brand{min-height:40px}
+      .header-actions{width:100%;justify-content:space-between;gap:6px}
+      .header-actions nav{flex:1;display:flex;gap:4px}
+      nav button{padding:7px 8px;flex:1;font-size:12px}
+      .theme{padding:8px;font-size:12px;min-height:44px}
+      main{padding:14px 16px 32px}
+      .hero{padding:16px}
+      .hero h2{font-size:26px}
+      .hero p{font-size:13px}
+      .estatisticas{gap:6px;margin:10px 0 22px}
+      .estatistica{padding:10px 5px;flex-direction:column;align-items:center;gap:3px;font-size:12px}
+      .estatistica strong{font-size:21px}
+      .section-head h2{font-size:21px}
+      .edition{display:none}
+      .filter-panel{padding:10px}
+      .search-row{gap:7px}
+      .filter-toggle{min-width:90px;padding:7px 8px;font-size:12px}
+      .filtros{grid-template-columns:1fr;gap:9px}
+      .results-toolbar{gap:8px}
+      .sort{margin-left:auto}
+      .sort select{min-width:132px}
+      .grade{grid-template-columns:1fr;gap:9px}
+      .grade .card{padding:14px}
+      .grade .card h3{font-size:15px}
+      .pagination{gap:7px;font-size:12px}
+      .pagination button{padding:7px 9px}
+      .ranking-head{padding:17px}
+      .form-shell{padding:18px 15px}
+    }
+    @media(max-width:360px){.search-row{flex-wrap:wrap}.search-box{flex-basis:100%}.filter-toggle{margin-left:auto}}
   </style>
 </head>
 
@@ -33,53 +132,63 @@
     Carregando configurações...
   </div>
 
+
   <section id="projetos">
     <div class="hero">
-      <h2>Conheça. Explore. Avalie.</h2>
-      <p>Descubra os projetos e participe desta
-         experiência acadêmica.</p>
-      <small>Protótipo educativo. Não constitui
-             julgamento oficial do evento.</small>
+      <p class="eyebrow"><span class="event-dot"></span> PROGRAMAÇÃO · EDIÇÃO 2026</p>
+      <h2>Ideias que transformam.</h2>
+      <p>Descubra os projetos, horários e locais das mostras de ciência e extensão.</p>
     </div>
 
-    <div class="estatisticas">
-      <div class="estatistica">
-        <strong>46</strong>Projetos
+    <div class="estatisticas" aria-label="Resumo do catálogo">
+      <div class="estatistica"><strong>46</strong><span>Projetos</span></div>
+      <div class="estatistica"><strong>24</strong><span>Nacional</span></div>
+      <div class="estatistica"><strong>22</strong><span>Extensão</span></div>
+    </div>
+
+    <div class="section-head">
+      <div><p class="eyebrow">CATÁLOGO</p><h2>Explore os projetos</h2></div>
+      <span class="edition">Edição 2026</span>
+    </div>
+
+    <div class="filter-panel">
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <div class="search-stack">
+            <div id="buscaGhost" class="search-ghost" aria-hidden="true" hidden><span id="buscaDigitada" class="search-typed"></span><span id="buscaSugestao" class="search-hint"></span></div>
+            <input id="busca" type="search" autocomplete="off" spellcheck="false" aria-label="Buscar projetos" aria-describedby="ajudaBusca" placeholder="Buscar por título, área, local ou código...">
+          </div>
+        </div>
+        <button type="button" class="secondary filter-toggle" id="alternarFiltros" aria-controls="filtros" aria-expanded="false">Filtros +</button>
       </div>
-      <div class="estatistica">
-        <strong>24</strong>Nacional
-      </div>
-      <div class="estatistica">
-        <strong>22</strong>Extensão
+      <p id="ajudaBusca" class="sr-only">Quando aparecer texto cinza, pressione Tab, Enter ou seta para a direita para completar o título.</p>
+      <div class="filtros" id="filtros" hidden>
+        <label>Modalidade<select id="modalidade" aria-label="Modalidade">
+          <option value="">Todas as mostras</option>
+          <option value="NAC">Mostra Nacional</option>
+          <option value="EXT">Mostra de Extensão</option>
+        </select></label>
+        <label>Área temática<select id="area" aria-label="Área temática"><option value="">Todas as áreas</option></select></label>
+        <label>Data<select id="dia" aria-label="Data"><option value="">Todos os dias</option></select></label>
       </div>
     </div>
 
-    <h2>Explore os projetos</h2>
-
-    <div class="filtros">
-      <input id="busca" type="search"
-             aria-label="Buscar projeto"
-             placeholder="Título, área, local ou código...">
-
-      <select id="modalidade" aria-label="Modalidade">
-        <option value="">Todas as mostras</option>
-        <option value="NAC">Mostra Nacional</option>
-        <option value="EXT">Mostra de Extensão</option>
-      </select>
-
-      <select id="area" aria-label="Área temática">
-        <option value="">Todas as áreas</option>
-      </select>
-
-      <select id="dia" aria-label="Data">
-        <option value="">Todos os dias</option>
-      </select>
+    <div class="results-toolbar">
+      <p id="contagem" role="status">Carregando projetos...</p>
+      <label class="sort">Ordenar
+        <select id="ordenacao" aria-label="Ordenação dos projetos">
+          <option value="horario">Data e horário</option>
+          <option value="titulo">Título A–Z</option>
+        </select>
+      </label>
     </div>
 
-    <p id="contagem" role="status"></p>
-
-    <div class="grade" id="listaProjetos">
-      Carregando projetos...
+    <div class="grade" id="listaProjetos">Carregando projetos...</div>
+    <div class="pagination" id="paginacao" hidden>
+      <button type="button" id="paginaAnterior" class="secondary">← Anterior</button>
+      <span id="paginaAtual">Página 1 de 1</span>
+      <button type="button" id="paginaSeguinte" class="secondary">Próxima →</button>
     </div>
   </section>
 
@@ -226,56 +335,122 @@
       .obterProjetos();
   }
 
+
+  let paginaCatalogo = 1;
+  const projetosPorPagina = 12;
+  let sugestaoAtiva = '';
+  let buscaEmFoco = false;
+
+  function sugestaoDeTitulo(valor) {
+    const termo = String(valor).trim();
+    if (termo.length < 2 || termo !== valor || termo.length > 120) return '';
+    const preferencia = projetos
+      .filter(p => String(p.titulo).toLocaleLowerCase('pt-BR').startsWith(termo.toLocaleLowerCase('pt-BR')))
+      .sort((a, b) => a.id.localeCompare(b.id))[0];
+    return preferencia ? String(preferencia.titulo) : '';
+  }
+
+  function atualizarSugestao() {
+    const valor = $('busca').value;
+    const sugestao = buscaEmFoco ? sugestaoDeTitulo(valor) : '';
+    const resto = sugestao && sugestao.length > valor.length ? sugestao.slice(valor.length) : '';
+    sugestaoAtiva = resto ? sugestao : '';
+    $('buscaDigitada').textContent = valor;
+    $('buscaSugestao').textContent = resto;
+    $('buscaGhost').hidden = !resto;
+  }
+
   function renderizarProjetos() {
-    const busca = normalizar($('busca').value);
+    atualizarSugestao();
+    const termos = normalizar($('busca').value).trim().split(/\s+/).filter(Boolean);
     const modalidade = $('modalidade').value;
     const area = $('area').value;
     const dia = $('dia').value;
+    const ordem = $('ordenacao').value;
 
-    const filtrados = projetos.filter(p =>
-      normalizar([p.titulo,p.area_tematica,p.local,p.id].join(' ')).includes(busca) &&
-      (!modalidade || p.id.startsWith(modalidade + '-')) &&
-      (!area || p.area_tematica === area) &&
-      (!dia || p.data === dia)
-    );
+    const filtrados = projetos.filter(p => {
+      const texto = normalizar([p.titulo, p.area_tematica, p.local, p.id, p.modalidade].join(' '));
+      return termos.every(t => texto.includes(t)) &&
+        (!modalidade || p.id.startsWith(modalidade + '-')) &&
+        (!area || p.area_tematica === area) &&
+        (!dia || p.data === dia);
+    }).sort((a, b) => ordem === 'titulo'
+      ? a.titulo.localeCompare(b.titulo, 'pt-BR') || a.id.localeCompare(b.id)
+      : String(a.data).localeCompare(String(b.data)) ||
+        String(a.inicio).localeCompare(String(b.inicio)) || a.id.localeCompare(b.id));
 
+    const paginas = Math.max(1, Math.ceil(filtrados.length / projetosPorPagina));
+    paginaCatalogo = Math.min(paginaCatalogo, paginas);
+    const exibidos = filtrados.slice((paginaCatalogo - 1) * projetosPorPagina, paginaCatalogo * projetosPorPagina);
     const lista = $('listaProjetos');
     lista.replaceChildren();
+    $('contagem').replaceChildren(elemento('strong', String(filtrados.length)),
+      document.createTextNode(filtrados.length === 1 ? ' projeto encontrado' : ' projetos encontrados'));
 
-    $('contagem').textContent =
-      filtrados.length + ' projeto(s) encontrado(s).';
-
-    filtrados.forEach(p => {
+    exibidos.forEach(p => {
       const card = elemento('article', undefined, 'card');
-
-      card.append(
-        elemento('span', p.modalidade, 'tag'),
-        elemento('h3', p.titulo),
-        elemento('p', p.area_tematica),
-        elemento('p', p.data + ' | ' + p.inicio + ' - ' + p.fim),
-        elemento('p', p.local),
-        elemento('p', p.formato)
+      const cabecalho = elemento('div', undefined, 'project-top');
+      cabecalho.append(
+        elemento('span', p.modalidade, 'tag' + (p.id.startsWith('EXT-') ? ' extensao' : '')),
+        elemento('span', p.id, 'project-id')
       );
-
-      const botao = elemento('button', 'Avaliar este projeto');
-
+      const metadados = elemento('div', undefined, 'metadata');
+      metadados.append(
+        elemento('p', String(p.data) + ' · ' + String(p.inicio) + '–' + String(p.fim)),
+        elemento('p', p.local || ''),
+        elemento('p', p.formato || '')
+      );
+      const botao = elemento('button', 'Avaliar este projeto  →', 'project-link');
+      botao.type = 'button';
       botao.addEventListener('click', () => {
         $('projetoSelecionado').value = p.id;
         abrirPagina('avaliar');
       });
-
-      card.append(botao);
+      card.append(cabecalho, elemento('h3', p.titulo),
+        elemento('p', p.area_tematica, 'area'), metadados, botao);
       lista.append(card);
     });
 
     if (!filtrados.length) {
-      lista.textContent = 'Nenhum projeto encontrado.';
+      lista.append(elemento('p', 'Nenhum projeto encontrado. Tente outra busca ou altere os filtros.', 'ranking-empty'));
     }
+
+    $('paginacao').hidden = paginas <= 1;
+    $('paginaAtual').textContent = 'Página ' + paginaCatalogo + ' de ' + paginas;
+    $('paginaAnterior').disabled = paginaCatalogo <= 1;
+    $('paginaSeguinte').disabled = paginaCatalogo >= paginas;
   }
 
-  ['busca', 'modalidade', 'area', 'dia'].forEach(id => {
-    $(id).addEventListener('input', renderizarProjetos);
+  ['busca', 'modalidade', 'area', 'dia', 'ordenacao'].forEach(id => {
+    $(id).addEventListener('input', () => { paginaCatalogo = 1; renderizarProjetos(); });
   });
+  $('alternarFiltros').addEventListener('click', () => {
+    const aberto = $('filtros').hidden;
+    $('filtros').hidden = !aberto;
+    $('alternarFiltros').setAttribute('aria-expanded', String(aberto));
+    $('alternarFiltros').textContent = aberto ? 'Filtros −' : 'Filtros +';
+  });
+  $('busca').addEventListener('focus', () => { buscaEmFoco = true; atualizarSugestao(); });
+  $('busca').addEventListener('blur', () => { buscaEmFoco = false; atualizarSugestao(); });
+  $('busca').addEventListener('keydown', evento => {
+    if (!sugestaoAtiva) return;
+    const campo = evento.currentTarget;
+    if (evento.key === 'Tab' || evento.key === 'Enter' ||
+        (evento.key === 'ArrowRight' && campo.selectionStart === campo.value.length &&
+          campo.selectionEnd === campo.value.length)) {
+      if (evento.key !== 'Tab') evento.preventDefault();
+      $('busca').value = sugestaoAtiva;
+      paginaCatalogo = 1;
+      renderizarProjetos();
+    }
+  });
+  function mudarPagina(delta) {
+    paginaCatalogo = Math.max(1, paginaCatalogo + delta);
+    renderizarProjetos();
+    $('contagem').scrollIntoView({block:'start', behavior:'auto'});
+  }
+  $('paginaAnterior').addEventListener('click', () => mudarPagina(-1));
+  $('paginaSeguinte').addEventListener('click', () => mudarPagina(1));
 
   criterios.forEach(([nome, peso], i) => {
     const grupo = elemento('fieldset', undefined, 'criterio');
