@@ -8,9 +8,9 @@ const projetos=JSON.parse(ler('../src/data/projetos.json'));
 test('ranking: sugestão fantasma corresponde ao começo do título digitado',()=>{
  const cons=sugerirTitulo(projetos,'Cons');
  assert.equal(cons?.id,'EXT-001');
- assert.equal(sugerirTitulo(projetos,'Cons ')?.id,null);
- assert.equal(sugerirTitulo(projetos,'C')?.id,null);
- assert.equal(sugerirTitulo(projetos,'leitura')?.id,null);
+ assert.equal(sugerirTitulo(projetos,'Cons '),null);
+ assert.equal(sugerirTitulo(projetos,'C'),null);
+ assert.equal(sugerirTitulo([{id:'NAC-001',titulo:'PROJETO DE LEITURA'}],'leitura'),null);
 });
 test('pesquisa instantânea aceita títulos, códigos e palavras em ordem livre',()=>{
  const id=buscarProjetos(projetos,'EXT-001');
