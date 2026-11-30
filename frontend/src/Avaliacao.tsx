@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
 import projetos from './data/projetos.json';
+import SeletorProjeto from './SeletorProjeto';
 import {consultarPublico,enviarAvaliacao,type Notas,type RespostaStatus,type RespostaAvaliacao} from './appsScriptApi';
 
 const criterios=[
@@ -34,6 +35,11 @@ export default function Avaliacao({url,projetoInicial}:{url?:string;projetoInici
  const preenchidas=notas.filter(n=>Number.isInteger(n)&&n>=1&&n<=5).length;
  const media=preenchidas===4?notas.reduce((total,nota,i)=>total+nota*criterios[i][1],0)/100:null;
  const podeEnviar=!!url&&status==='aberta'&&envio!=='enviando';
+ const alterarProjeto=(id:string)=>{
+   setProjeto(id);
+   setNotas([0,0,0,0]);
+   pendente.current=null;setRecibo(null);setMensagem('');
+ };
  const mudarNota=(i:number,n:number)=>{
    setNotas(anteriores=>anteriores.map((valor,index)=>index===i?n:valor) as Notas);
    pendente.current=null;setRecibo(null);setMensagem('');
@@ -72,12 +78,7 @@ export default function Avaliacao({url,projetoInicial}:{url?:string;projetoInici
        'Não foi possível conectar ao Apps Script. Verifique a implantação antes de avaliar.'}
    </div>
    <form autoComplete="off" onSubmit={enviar}>
-     <label className="avaliacao-field">Projeto
-       <select required value={projeto} disabled={envio==='enviando'} onChange={e=>{setProjeto(e.target.value);pendente.current=null;setMensagem('');setRecibo(null)}}>
-         <option value="">Selecione um projeto</option>
-         {projetos.map(p=><option value={p.id} key={p.id}>{p.id} · {p.titulo}</option>)}
-       </select>
-     </label>
+     <SeletorProjeto valor={projeto} aoSelecionar={alterarProjeto} desabilitado={envio==='enviando'}/>
      <label className="avaliacao-field">Código individual de avaliação
        <input required type="password" autoComplete="off" spellCheck={false}
          placeholder="Código de 32 caracteres" disabled={envio==='enviando'}
