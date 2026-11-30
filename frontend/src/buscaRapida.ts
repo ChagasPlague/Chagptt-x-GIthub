@@ -1,4 +1,9 @@
-import {normalizar, restanteTitulo} from './catalogo';
+const normalizar=(texto:string)=>texto.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const restanteTitulo=(titulo:string,texto:string)=>{
+ const q=texto.trim();
+ if(q.length<2||!titulo.toLocaleLowerCase('pt-BR').startsWith(q.toLocaleLowerCase('pt-BR')))return '';
+ return titulo.slice(q.length);
+};
 
 export type ProjetoPesquisavel={id:string;titulo:string};
 

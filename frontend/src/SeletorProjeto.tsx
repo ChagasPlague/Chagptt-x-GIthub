@@ -41,7 +41,7 @@ export default function SeletorProjeto({valor,aoSelecionar,desabilitado=false}:{
    }
  };
  return <div className="avaliacao-seletor avaliacao-field"
-   onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setAberto(false)}}>
+   onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))window.setTimeout(()=>setAberto(false),120)}}>
    <span className="avaliacao-seletor-label">Projeto</span>
    {selecionado?<div className="avaliacao-selecionado" role="status">
       <div className="avaliacao-selecionado-meta">
